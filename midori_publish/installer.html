@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Installer Midori</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Lexend+Exa:wght@200;300&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--creme:#fef9e8;--vert:#487757;--sapin:#376447}
+*{box-sizing:border-box;margin:0}
+body{background:var(--creme);color:var(--sapin);font:200 14px/1.7 "Lexend Exa",system-ui,sans-serif;padding:calc(24px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom))}
+main{max-width:420px;margin:auto;text-align:center}
+.carte{background:var(--vert);color:var(--creme);border-radius:40px;padding:34px 22px}
+.carte img{width:112px;height:112px;border-radius:28px;box-shadow:0 14px 28px -10px #0006}
+h1{font:500 48px/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.28em;text-indent:.28em;margin-top:18px}
+.btn{display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:26px;background:#f0965b;color:#fffdf0;font:inherit;text-decoration:none;cursor:pointer}
+.btn.sec{background:none;border:2px solid var(--vert);color:var(--sapin)}
+section{background:#f5c06a55;border-radius:30px;padding:20px 22px;margin-top:18px;text-align:left}
+h2{font:700 24px "Cormorant Garamond",Georgia,serif;margin-bottom:8px}
+ol{padding-left:20px}
+[hidden]{display:none}
+</style></head><body><main>
+<div class="carte"><img src="icone-192.png" alt=""><h1>Midori</h1><p>Tes plantes, leurs arrosages et leurs petits besoins.</p></div>
+<a class="btn" href="./index.html">Ouvrir Midori dans Safari</a>
+<button class="btn" id="installer" hidden>Installer l’application</button>
+<section><h2>Sur iPhone</h2><ol><li>Ouvre cette page avec Safari.</li><li>Touche « Ouvrir Midori dans Safari ».</li><li>Dans Safari, touche le bouton Partager.</li><li>Choisis « Sur l’écran d’accueil », puis « Ajouter ».</li></ol></section>
+<section><h2>Sur Android</h2><ol><li>Ouvre Midori dans Chrome.</li><li>Ouvre le menu ⋮.</li><li>Choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</li></ol></section>
+<p style="margin-top:18px;font-size:12px;line-height:1.6">Sur iPhone, Midori s’utilise directement depuis Safari : il n’est pas nécessaire de télécharger un fichier HTML.</p>
+</main>
+<script>
+let invite;const bouton=document.getElementById('installer');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();invite=e;bouton.hidden=false});
+bouton.onclick=async()=>{if(!invite)return;invite.prompt();await invite.userChoice;invite=null;bouton.hidden=true};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
